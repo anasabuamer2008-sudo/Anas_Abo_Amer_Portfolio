@@ -4,16 +4,19 @@
 // Date: 4/9/2026
 // (c) Copyright AbdullahZaid-ggg. All rights reserved.
 // =================================================
-import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Mail, MapPin, BadgeCheck } from "lucide-react";
 import { animate } from "animejs";
 import { useLanguage } from "../context/LanguageContext";
 import SectionFX from "../components/motion/SectionFX";
+import CellularParticles from "../components/motion/CellularParticles";
 import CountTo from "../components/motion/CountTo";
 import MicroscopeZoom from "../components/motion/MicroscopeZoom";
+
+const Hero3D = lazy(() => import("../components/three/Hero3D"));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +31,15 @@ function LinkedInIcon({ size = 18 }) {
 export default function Hero({ scrollTo }) {
   const { t, lang, isRTL } = useLanguage();
   const heroRef = useRef(null);
+  const visualRef = useRef(null);
+  const [enable3D, setEnable3D] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: visualRef,
+    offset: ["start start", "end start"],
+  });
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, -4]);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -66,6 +78,13 @@ export default function Hero({ scrollTo }) {
     return () => ctx.revert();
   }, []);
 
+  // Progressive enhancement: enable the 3D layer only on capable devices
+  useEffect(() => {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (fine && !reduce) setEnable3D(true);
+  }, []);
+
   const handleAbout = (e) => {
     e.preventDefault();
     scrollTo?.(document.querySelector("#about"), { offset: -80 });
@@ -94,6 +113,12 @@ export default function Hero({ scrollTo }) {
   return (
     <section className="hero" ref={heroRef}>
       <SectionFX variant="hero" />
+      <CellularParticles />
+      {enable3D && (
+        <Suspense fallback={null}>
+          <Hero3D />
+        </Suspense>
+      )}
       <span className="hero-bg-word hero-bg-word-1">Biology</span>
       <span className="hero-bg-word hero-bg-word-2">Medicine</span>
       <span className="hero-bg-word hero-bg-word-3">Leadership</span>
@@ -166,17 +191,14 @@ export default function Hero({ scrollTo }) {
             </div>
           </div>
 
-          <div className="hero-visual">
+          <div className="hero-visual" ref={visualRef}>
             <motion.div
               className="profile-card"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
+              style={{ y: cardY, rotate: cardRotate }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
             >
-              <div className="card-specimen-bar">
-                <span className="specimen-code">HUJI · B.Sc. BIO</span>
-                <span className="specimen-pulse" aria-hidden="true" />
-              </div>
               <div className="card-avatar">
                 <MicroscopeZoom src="/profile.webp" alt="Anas Abu Amer" />
               </div>
