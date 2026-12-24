@@ -185,7 +185,7 @@ export default function Hero({ scrollTo }) {
               <a href="mailto:anasabuamer2008@gmail.com" aria-label="Email">
                 <Mail size={18} />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/anas-abu-amer-b329ab344/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <LinkedInIcon size={18} />
               </a>
             </div>
@@ -199,6 +199,10 @@ export default function Hero({ scrollTo }) {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
             >
+              <div className="card-specimen-bar">
+                <span className="specimen-code">HUJI · B.Sc. BIO</span>
+                <span className="specimen-pulse" aria-hidden="true" />
+              </div>
               <div className="card-avatar">
                 <MicroscopeZoom src="/profile.webp" alt="Anas Abu Amer" />
               </div>
@@ -217,7 +221,7 @@ export default function Hero({ scrollTo }) {
                 <a href="mailto:anasabuamer2008@gmail.com" aria-label="Email">
                   <Mail size={16} />
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/anas-abu-amer-b329ab344/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <LinkedInIcon size={16} />
                 </a>
               </div>

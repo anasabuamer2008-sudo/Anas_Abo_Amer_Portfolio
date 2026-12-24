@@ -17,7 +17,7 @@ export default function Footer() {
     const update = () => {
       try {
         setTime(
-          `Tel Aviv: ${new Date().toLocaleTimeString("en-US", {
+          `Tel Aviv-Yafo: ${new Date().toLocaleTimeString("en-US", {
             timeZone: "Asia/Jerusalem",
             hour: "2-digit",
             minute: "2-digit",

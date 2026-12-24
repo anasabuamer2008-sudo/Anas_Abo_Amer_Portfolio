@@ -43,7 +43,7 @@ export default function Education() {
             <h3>{t("edu_title2")}</h3>
             <p className="edu-degree">{t("edu_subtitle2")}</p>
             <div className="grade-badge">
-              <CountTo value={97.2} decimals={1} className="grade-count" />
+              <CountTo value={97} decimals={0} className="grade-count" />
               <small>{t("edu_grade")}</small>
             </div>
             <p className="edu-desc">{t("edu_desc2")}</p>
